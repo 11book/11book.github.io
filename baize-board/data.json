@@ -1,27 +1,33 @@
 {
- "generated": "2026-12-01T17:25:26+08:00",
+ "generated": "2026-12-01T17:26:55+08:00",
  "tasks": [
   {
    "id": "T-20261201-04",
    "topic": "001-baize-build",
    "tier": "L2",
-   "state": "approved",
-   "state_label": "已批",
+   "state": "reset",
+   "state_label": "reset",
    "created": "2026-12-01T17:25:21+08:00",
-   "updated": "2026-12-01T17:25:26+08:00",
-   "elapsed": 5,
+   "updated": "2026-12-01T17:26:55+08:00",
+   "elapsed": 94,
    "steps": [
     "b1",
     "b2",
     "b3"
    ],
-   "done": [],
-   "progress": 0,
+   "done": [
+    "2026-12-01T17:25:26+08:00 → 2026-12-01T17:25:26+08:00",
+    "2026-12-01T17:25:26+08:00 → 2026-12-01T17:25:30+08:00",
+    "2026-12-01T17:25:30+08:00 → 2026-12-01T17:26:21+08:00"
+   ],
+   "progress": 100,
    "gate_ok": false,
-   "gate_failed": [],
+   "gate_failed": [
+    "G9-artifacts"
+   ],
    "approved_by": "用户",
    "fails": {},
-   "last_note": "令牌校验通过",
+   "last_note": "重跑指定步骤",
    "link": ""
   },
   {

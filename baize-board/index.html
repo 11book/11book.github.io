@@ -25,19 +25,19 @@ em{font-style:normal;font-size:11px;color:#7d8aa0;margin-left:8px}
 footer{margin-top:16px;color:#5c6a80;font-size:11px}
 </style>
 <h1>白泽任务看板</h1>
-<div class="sub">数据源：任务卡 journal.jsonl ｜ 生成于 2026-12-01T17:25:26+08:00 ｜ 刷新：<b id="ts">10</b>s 后重载快照</div>
+<div class="sub">数据源：任务卡 journal.jsonl ｜ 生成于 2026-12-01T17:26:55+08:00 ｜ 刷新：<b id="ts">10</b>s 后重载快照</div>
 <div class="kpi"><div><b>4</b><span>任务总数</span></div><div><b>0</b><span>在跑</span></div>
 <div><b>0</b><span>待审批</span></div><div><b>2</b><span>已交付</span></div>
 <div><b>0</b><span>失败/驳回</span></div></div>
 <table><thead><tr><th>任务 / 专题</th><th>当前环节</th><th>级</th><th>进度</th><th>耗时</th><th>门禁</th><th>最近事件</th><th>交付</th></tr></thead>
-<tbody><tr data-st="approved">
+<tbody><tr data-st="reset">
 <td class="id">T-20261201-04<span class="topic">001-baize-build</span></td>
-<td><b class="s s-approved">已批</b></td>
+<td><b class="s s-reset">reset</b></td>
 <td class="tier">L2</td>
-<td><div class="bar"><span style="width:0%"></span></div><em>0%</em><div class="dots"><i class="d "></i><i class="d "></i><i class="d "></i></div></td>
-<td>5s</td>
+<td><div class="bar"><span style="width:100%"></span></div><em>100%</em><div class="dots"><i class="d "></i><i class="d "></i><i class="d "></i></div></td>
+<td>1m34s</td>
 <td>—</td>
-<td class="note">令牌校验通过</td><td></td></tr><tr data-st="delivered">
+<td class="note">重跑指定步骤</td><td></td></tr><tr data-st="delivered">
 <td class="id">T-20261201-03<span class="topic">kill-test</span></td>
 <td><b class="s s-delivered">已交付</b></td>
 <td class="tier">L0</td>
@@ -59,6 +59,14 @@ footer{margin-top:16px;color:#5c6a80;font-size:11px}
 <td>0s</td>
 <td>—</td>
 <td class="note">来源 cli</td><td></td></tr></tbody></table>
+<section class="legend"><h2>怎么看这块板</h2>
+<div><b>当前环节</b>：草稿 → <i>待审批</i>（等你点头） → 已批 → <i>运行中</i>（步骤在跑） → 核验中（门禁在查） → <b>已交付</b>（产物已交，链接可点）。失败或驳回会标红，点任务号可查任务卡。</div>
+<div><b>进度</b>：绿点=该步已完成，红点=该步失败，灰点=未开始；百分比按步骤数算，长任务以 journal 最后一条事件时间为准。</div>
+<div><b>门禁</b>：✓ 表示九道门禁全过；— 表示还没到核验环节或曾经拦下过，明细在任务卡 gate.json。</div>
+<div><b>刷新</b>：这是只读快照，常驻巡检每次重新生成后才更新；看板本身不触发任何任务执行。</div></section>
+<style>.legend{margin-top:18px;background:#111722;border:1px solid #1c2635;border-radius:12px;padding:16px 18px}
+.legend h2{font-size:13px;color:#8fa0b8;letter-spacing:1px;margin-bottom:8px}.legend div{font-size:12px;color:#8fa0b8;margin:6px 0}
+.legend b{color:#dfe7f3}.legend i{font-style:normal;color:#4dd0e1}</style>
 <footer>只读快照：由常驻巡检重新生成后即更新。环节口径：draft→planned→approved→running→verifying→delivered。</footer>
 <script>
 var s=10;setInterval(function(){s--;var e=document.getElementById("ts");if(e)e.textContent=s;if(s<=0){s=10;location.reload()}},1000);
