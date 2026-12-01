@@ -477,12 +477,156 @@ footer{border-top:5px double var(--gold);padding:30px 0 70px;background:rgba(0,0
   .menubar a{font-size:12.5px;padding:7px 11px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ============================================================
+   v4 新增 —— 早期博彩 / 东京热视觉语汇
+   参考仓库（真实）：
+   · misteralva/Pachinko      滚动 marquee 灯带 / 边缘 LED / 漂浮汉字
+   · BeqaGelashvili/slots     真·霓虹管闪烁 / 灯泡灯排 / 网格地板
+   · aegli84/Neon-Sign         霓虹管 熄灭-复亮 分段 keyframes
+   · q31r/Neon-Gaming-Club     模糊光球氛围
+   · tasnem-tech/nexus-landing 偶发故障文字
+   · tasheneayoung12-sudo/Retro-Arcade-Landing-Page  CRT 扫描线
+   ============================================================ */
+
+/* ---- 1. 顶部无缝 marquee 灯带（Pachinko 式） ---- */
+.marquee-wrap{position:relative;overflow:hidden;height:22px;z-index:46;
+  background:linear-gradient(180deg,#150426,#0b0516);border-bottom:1px solid rgba(255,215,94,.35)}
+.marquee-track{display:flex;width:max-content;animation:marquee 22s linear infinite;will-change:transform}
+.marquee-track span{padding:2px 30px;font-size:12px;font-weight:900;letter-spacing:2px;white-space:nowrap;
+  color:#ffcc00;text-shadow:0 0 8px #f5a000,0 0 18px rgba(255,170,0,.7)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-wrap::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,5,22,1),transparent 8%,transparent 92%,rgba(11,5,22,1))}
+
+/* ---- 2. 真·霓虹管：熄灭-复亮（Neon-Sign 式） ---- */
+@keyframes neonTube{
+  0%,19%,21%,23%,25%,54%,56%,100%{
+    color:#fff6a9;
+    text-shadow:0 0 5px #ffa500,0 0 15px #ffa500,0 0 20px #ffa500,
+                0 0 40px #ffa500,0 0 60px #ff0000,0 0 10px #ff8d00,0 0 98px #ff0000;}
+  20%,24%,55%{color:#1a0626;text-shadow:none;}
+}
+.neon-tube{animation:neonTube 11s infinite}
+.neon-tube.c2{animation-delay:.9s}
+.neon-tube.c3{animation-delay:1.7s}
+
+/* ---- 3. 边缘 LED 跑马灯条（Pachinko led-scroll） ---- */
+.edge-leds{position:absolute;left:0;right:0;height:5px;z-index:47;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#9b00ff 0 5px,#00cfff 7px 12px,
+    #ff00cc 14px 19px,#ffcc00 21px 26px,transparent 28px 34px);
+  animation:ledScroll .55s linear infinite;filter:drop-shadow(0 0 5px #9b00ff)}
+.edge-leds.top{top:0}
+.edge-leds.bottom{bottom:0}
+@keyframes ledScroll{to{background-position:34px 0}}
+
+/* ---- 4. 竖向 LED 柱 + 竖排滚动文字（Pachinko vled / vscroll） ---- */
+.vled-bar{position:absolute;top:0;bottom:0;width:8px;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(0deg,#ff00cc 0 6px,#00cfff 8px 14px,#ffcc00 16px 22px,transparent 24px 30px);
+  animation:vledScroll .7s linear infinite;filter:drop-shadow(0 0 6px #ff00cc);opacity:.85}
+.vled-bar.l{left:0}
+.vled-bar.r{right:0}
+@keyframes vledScroll{to{background-position:0 30px}}
+.vscroll-wrap{position:absolute;top:0;bottom:0;width:26px;z-index:2;overflow:hidden;pointer-events:none;
+  background:rgba(10,4,20,.72);border:1px solid rgba(255,215,94,.35)}
+.vscroll-wrap.l{left:30px}
+.vscroll-wrap.r{right:30px}
+.vscroll{writing-mode:vertical-rl;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:13px;font-weight:900;letter-spacing:3px;color:#ffd75e;white-space:nowrap;
+  text-shadow:0 0 10px #ff0;animation:vscroll 14s linear infinite}
+@keyframes vscroll{from{transform:translate(-50%,-50%) translateY(0)}to{transform:translate(-50%,-50%) translateY(-50%)}}
+
+/* ---- 5. 灯泡灯排（slots lights-strip） ---- */
+.lights-strip{display:flex;justify-content:space-between;align-items:center;padding:5px 14px;
+  background:linear-gradient(180deg,#0f0f18,#08080d);border-top:2px solid var(--gold-d);border-bottom:2px solid var(--gold-d)}
+.bulb{width:11px;height:11px;border-radius:50%;background:#2a2a35;flex:0 0 auto;transition:all .12s}
+.bulb.on-gold{background:#FFD700;box-shadow:0 0 8px #FFD700,0 0 16px rgba(255,215,0,.5)}
+.bulb.on-red{background:#FF2244;box-shadow:0 0 8px #FF2244,0 0 16px rgba(255,34,68,.5)}
+.bulb.on-green{background:#00FF88;box-shadow:0 0 8px #00FF88,0 0 16px rgba(0,255,136,.5)}
+.bulb.on-purple{background:#BB44FF;box-shadow:0 0 8px #BB44FF,0 0 16px rgba(187,68,255,.5)}
+.bulb.on-cyan{background:#00E5FF;box-shadow:0 0 8px #00E5FF,0 0 16px rgba(0,229,255,.5)}
+
+/* ---- 6. CRT 扫描线 + 网格地板（Retro-Arcade / slots gridScroll） ---- */
+.crt{position:fixed;inset:0;z-index:999;pointer-events:none;
+  background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.22) 50%),
+             linear-gradient(90deg,rgba(255,0,0,.028),rgba(0,255,0,.010),rgba(0,0,255,.028));
+  background-size:100% 3px,3px 100%}
+.gridfloor{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,215,94,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,215,94,.045) 1px,transparent 1px);
+  background-size:64px 64px;animation:gridScroll 20s linear infinite}
+@keyframes gridScroll{from{background-position:0 0}to{background-position:64px 64px}}
+
+/* ---- 7. 模糊光球 + 漂浮汉字（Pachinko / Neon-Gaming-Club） ---- */
+.orb{position:fixed;width:420px;height:420px;border-radius:50%;z-index:-1;pointer-events:none;
+  filter:blur(150px);opacity:.42;mix-blend-mode:screen}
+.orb.o1{top:-120px;left:-100px;
+  background:radial-gradient(circle at center,#ff2a85,transparent 40%),
+             conic-gradient(from 45deg,#663a6d 52deg,#ae3156 65deg,#4D1332 120deg 307deg,#ff2a85 353deg)}
+.orb.o2{bottom:-140px;right:-120px;
+  background:radial-gradient(circle at center,#00e5ff,transparent 40%),
+             conic-gradient(from 210deg,#1d3b53 40deg,#2b7f9e 90deg,#123 200deg,#00e5ff 340deg)}
+.orb.o3{top:38%;left:52%;width:340px;height:340px;
+  background:radial-gradient(circle at center,#ffd75e,transparent 45%)}
+.float-kanji{position:fixed;z-index:-1;pointer-events:none;font-weight:900;opacity:0;
+  font-family:"Hiragino Mincho ProN","Songti SC",serif;color:rgba(255,215,94,.30);
+  text-shadow:0 0 24px rgba(255,170,0,.5);animation:kanjiFloat 13s ease-in-out infinite}
+@keyframes kanjiFloat{
+  0%{opacity:0;transform:translateY(40px) rotate(0deg)}
+  15%{opacity:1}
+  85%{opacity:1}
+  100%{opacity:0;transform:translateY(-60px) rotate(8deg)}}
+
+/* ---- 8. 偶发故障文字（nexus-landing） ---- */
+@keyframes glitchTxt{
+  0%,90%,100%{clip-path:none;transform:none}
+  91%{clip-path:inset(20% 0 60% 0);transform:translate(-4px,0)}
+  92%{clip-path:inset(60% 0 10% 0);transform:translate(4px,0)}
+  93%{clip-path:inset(40% 0 40% 0);transform:translate(-2px,0)}
+  94%{clip-path:none;transform:none}}
+.glitch{animation:glitchTxt 4s infinite}
+
+/* ---- 9. 跑光扫过标题（slots marquee-top::before） ---- */
+.beam-title{position:relative;display:inline-block}
+.beam-title::after{content:"";position:absolute;left:-60%;top:0;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:beamSweep 4.5s ease-in-out infinite}
+@keyframes beamSweep{0%{left:-60%}55%,100%{left:130%}}
+
+/* ---- 10. 立体金边机身（slots machine-body） ---- */
+.goldpanel{background:linear-gradient(160deg,#14141E 0%,#0E0E18 100%);
+  border:2px solid #FFD700;box-shadow:0 0 20px rgba(255,215,0,.45),inset 0 0 40px rgba(255,150,0,.1)}
+
+/* ---- 11. 品牌铭牌：渐变霓虹字（Pachinko brand-name） ---- */
+.brand-plate{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 18px;border-radius:6px;
+  background:linear-gradient(180deg,rgba(255,215,94,.14),rgba(155,0,255,.14));
+  border:1px solid rgba(255,215,94,.55);box-shadow:0 0 24px rgba(255,215,94,.28) inset}
+.brand-plate .bp-main{font-size:26px;font-weight:900;letter-spacing:6px;line-height:1.05;
+  background:linear-gradient(180deg,#fff,#00cfff 52%,#9b00ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(0,207,255,.6))}
+.brand-plate .bp-sub{font-size:11px;letter-spacing:4px;color:#ffd75e;text-shadow:0 0 10px rgba(255,200,80,.9)}
+
+/* ---- 12. 中奖滚动条（gdc live-ticker） ---- */
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ee88a;
+  box-shadow:0 0 10px #3ee88a;animation:pulseDot 1.4s ease-in-out infinite;margin-right:6px}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---- 13. 头图区玻璃牌 + 竖排广告 ---- */
+.side-vert{writing-mode:vertical-rl;text-orientation:mixed;font-weight:900;letter-spacing:4px;font-size:15px;
+  color:#fff;text-shadow:0 0 12px rgba(255,60,120,.9);animation:vscrollWord 9s linear infinite}
+@keyframes vscrollWord{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 </style>
 </head>
 <body>
 
 <div class="rays"></div><div class="glowbg"></div><div class="grid-fade"></div>
+<div class="gridfloor"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <canvas id="coins"></canvas>
+
+<!-- 顶部无缝 marquee 灯带（Pachinko 式，内容 JS 复制两份） -->
+<div class="marquee-wrap"><div class="marquee-track" id="marqueeTrack"></div></div>
 
 <!-- ========== 内容配置：换业务只改这里 ========== -->
 <script id="site-config" type="application/json">
@@ -562,6 +706,7 @@ footer{border-top:5px double var(--gold);padding:30px 0 70px;background:rgba(0,0
 <div class="ticker"><div class="lane" id="tick"></div></div>
 
 <header>
+  <div class="edge-leds top"></div>
   <div class="wrap">
     <div class="topline">
       <span>🔥 <b>今日 20:00 场</b> 已开启 · 剩余 <b id="cdTop">00:00:00</b></span>
@@ -571,8 +716,13 @@ footer{border-top:5px double var(--gold);padding:30px 0 70px;background:rgba(0,0
     <div class="masthead">
       <a class="logo big" href="#">
         <span class="logoimg"><img id="logoImg" alt="logo"></span>
-        <span class="logotext"><b id="brand">鼎盛优选</b><em>◆ OFFICIAL MALL ◆</em></span>
+        <span class="logotext"><b id="brand" class="neon-tube">鼎盛优选</b><em class="neon-tube c2">◆ OFFICIAL MALL ◆</em></span>
       </a>
+
+      <div class="brand-plate">
+        <span class="bp-main" id="brandJp">鼎盛優選</span>
+        <span class="bp-sub">パチンコ 鼎盛 · 每日 20:00 場</span>
+      </div>
 
       <div class="headmid">
         <div class="flashstrip" id="headFlash"></div>
@@ -598,16 +748,21 @@ footer{border-top:5px double var(--gold);padding:30px 0 70px;background:rgba(0,0
     <nav class="mainnav" id="mainnav"></nav>
     <div class="skewtabs" id="skew"></div>
   </div>
+  <div class="edge-leds bottom"></div>
 </header>
 
 <div class="bannerwrap">
   <div class="banner">
+    <div class="vled-bar l"></div><div class="vled-bar r"></div>
+    <div class="vscroll-wrap l"><div class="vscroll" id="vscrollL"></div></div>
+    <div class="vscroll-wrap r"><div class="vscroll" id="vscrollR"></div></div>
+    <div class="lights-strip" id="bulbTop"></div>
     <div class="bslides" id="bSlides"></div>
     <div class="bside left" id="bSideL"></div>
     <div class="bside right" id="bSideR"></div>
     <div class="btext">
       <span class="ribbon">★ 全 场 狂 欢 · 今 日 场 次 已 开 启 ★</span>
-      <h1 class="title" id="hTitle">全场狂欢 奖池开不停</h1>
+      <h1 class="title beam-title glitch" id="hTitle">全场狂欢 奖池开不停</h1>
       <div class="subtitle" id="hSub">★ 官方直营 · 正品保障 · 全场包邮 · 7天无理由 ★</div>
       <div class="blinkline"></div>
       <p style="margin-top:14px;color:#e5d5f5;font-size:15px" id="hLead"></p>
@@ -627,6 +782,7 @@ footer{border-top:5px double var(--gold);padding:30px 0 70px;background:rgba(0,0
     </div>
 
     <div class="machine">
+      <div class="lights-strip" id="bulbMachine"></div>
       <div class="mach-head">◆ 好 运 转 一 转 · 大 额 券 拿 走 ◆</div>
       <div class="reels" id="reels"></div>
       <div class="spin-row">
@@ -702,6 +858,7 @@ footer{border-top:5px double var(--gold);padding:30px 0 70px;background:rgba(0,0
   <a class="tk" href="#" id="toTop">↑</a>
 </div>
 <div class="toast" id="toast"></div>
+<div class="crt"></div>
 
 <script>
 (function(){
@@ -932,6 +1089,62 @@ sideAds('bSideR',[['trophy','榜单'],['bell','通知'],['medal','榜单']]);
 /* ticker */
 const th=CFG.ticker.map(t=>`<span>${t}</span>`).join('');
 $('#tick').innerHTML=th+th;
+
+/* ===== v4：顶部无缝 marquee 灯带（Pachinko 式，内容复制两份） ===== */
+(function(){
+  const items=['★ DRAGON FORTUNE ★ 鼎盛優選','★ BIG WIN 大当たり','★ FEVER 熱狂','★ JACKPOT 满奖池',
+    '★ 每日 20:00 場 限定特惠','★ 限量 500 单 售完即止','★ 假一赔十 ★ 全国包邮'];
+  const one=items.map(t=>`<span>${t}</span>`).join('');
+  $('#marqueeTrack').innerHTML=one+one;
+})();
+
+/* ===== v4：灯泡灯排（slots lights-strip，随机点亮） ===== */
+(function(){
+  function build(id,n){
+    const box=document.getElementById(id);if(!box)return;
+    for(let i=0;i<n;i++){
+      const b=document.createElement('span');b.className='bulb';box.appendChild(b);
+    }
+    const bulbs=[...box.querySelectorAll('.bulb')];
+    const cols=['on-gold','on-red','on-green','on-purple','on-cyan'];
+    let c=0;
+    setInterval(()=>{
+      c=(c+1)%cols.length;
+      bulbs.forEach((b,i)=>{
+        if(i%5===c%5){b.className='bulb '+cols[(c+i)%cols.length];}
+        else{b.className='bulb';}
+      });
+    },320);
+  }
+  build('bulbTop',26);
+  build('bulbMachine',22);
+})();
+
+/* ===== v4：漂浮汉字（Pachinko kanji-float） ===== */
+(function(){
+  const chars=['福','龍','運','宝','金','吉','祝','勝'];
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<14;i++){
+    const s=document.createElement('span');
+    s.className='float-kanji';
+    s.textContent=chars[i%chars.length];
+    s.style.left=(4+i*7)+'%';
+    s.style.top=(10+(i%6)*14)+'%';
+    s.style.fontSize=(26+(i%4)*16)+'px';
+    s.style.animationDelay=(i*0.9)+'s';
+    s.style.animationDuration=(11+(i%5)*2)+'s';
+    frag.appendChild(s);
+  }
+  document.body.appendChild(frag);
+})();
+
+/* ===== v4：两侧竖排滚动文字 ===== */
+(function(){
+  const L='★ 全場限時特惠 ★ 新人立减50元 ★ 每日20:00場 ★ 官方直營 ★';
+  const R='★ 假一赔十 ★ 7天无理由 ★ 全国包邮 ★ 会员95折 ★ 立即抢购 ★';
+  const a=document.getElementById('vscrollL'),b=document.getElementById('vscrollR');
+  if(a)a.textContent=L+L;if(b)b.textContent=R+R;
+})();
 
 /* 文本 */
 $('#brand').textContent=CFG.brand;
