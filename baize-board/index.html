@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白泽任务看板</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0b0f16;color:#dfe7f3;font:14px/1.6 -apple-system,"PingFang SC",sans-serif;padding:28px}
+h1{font-size:22px;letter-spacing:2px}.sub{color:#7d8aa0;font-size:12px;margin:6px 0 20px}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.kpi div{background:#131a26;border:1px solid #1e2a3c;border-radius:10px;padding:10px 16px;min-width:96px}
+.kpi b{display:block;font-size:20px;color:#4dd0e1}.kpi span{font-size:12px;color:#7d8aa0}
+table{width:100%;border-collapse:collapse;background:#111722;border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #1c2635;vertical-align:top}
+th{background:#151d2b;font-size:12px;color:#8fa0b8;letter-spacing:1px}
+.id{font-family:ui-monospace,monospace;color:#e3ecff}.topic{display:block;font-size:11px;color:#6f7d92}
+.s{padding:2px 8px;border-radius:20px;font-size:12px;border:1px solid}
+.s-running,.s-verifying{color:#4dd0e1;border-color:#22505c}.s-delivered{color:#69d98b;border-color:#245c39}
+.s-planned{color:#ffb454;border-color:#5c4522}.s-failed,.s-rejected{color:#ff6b6b;border-color:#5c2626}
+.s-draft,.s-need_input,.s-approved,.s-closed{color:#9aa8bd;border-color:#2a3546}
+.bar{height:6px;background:#1b2434;border-radius:4px;width:120px;display:inline-block;vertical-align:middle}
+.bar span{display:block;height:6px;border-radius:4px;background:linear-gradient(90deg,#4dd0e1,#69d98b)}
+em{font-style:normal;font-size:11px;color:#7d8aa0;margin-left:8px}
+.dots{margin-top:6px}.d{display:inline-block;width:8px;height:8px;border-radius:50%;background:#243044;margin-right:4px}
+.d.on{background:#69d98b}.d.bad{background:#ff6b6b}
+.note{color:#8fa0b8;font-size:12px;max-width:220px}a{color:#4dd0e1;font-size:12px;text-decoration:none}
+.empty{text-align:center;color:#5c6a80;padding:40px}.tier{color:#8fa0b8}
+footer{margin-top:16px;color:#5c6a80;font-size:11px}
+</style>
+<h1>白泽任务看板</h1>
+<div class="sub">数据源：任务卡 journal.jsonl ｜ 生成于 2026-12-01T17:25:26+08:00 ｜ 刷新：<b id="ts">10</b>s 后重载快照</div>
+<div class="kpi"><div><b>4</b><span>任务总数</span></div><div><b>0</b><span>在跑</span></div>
+<div><b>0</b><span>待审批</span></div><div><b>2</b><span>已交付</span></div>
+<div><b>0</b><span>失败/驳回</span></div></div>
+<table><thead><tr><th>任务 / 专题</th><th>当前环节</th><th>级</th><th>进度</th><th>耗时</th><th>门禁</th><th>最近事件</th><th>交付</th></tr></thead>
+<tbody><tr data-st="approved">
+<td class="id">T-20261201-04<span class="topic">001-baize-build</span></td>
+<td><b class="s s-approved">已批</b></td>
+<td class="tier">L2</td>
+<td><div class="bar"><span style="width:0%"></span></div><em>0%</em><div class="dots"><i class="d "></i><i class="d "></i><i class="d "></i></div></td>
+<td>5s</td>
+<td>—</td>
+<td class="note">令牌校验通过</td><td></td></tr><tr data-st="delivered">
+<td class="id">T-20261201-03<span class="topic">kill-test</span></td>
+<td><b class="s s-delivered">已交付</b></td>
+<td class="tier">L0</td>
+<td><div class="bar"><span style="width:100%"></span></div><em>100%</em><div class="dots"><i class="d "></i><i class="d "></i><i class="d "></i></div></td>
+<td>44s</td>
+<td>✓</td>
+<td class="note">3 件产物</td><td></td></tr><tr data-st="delivered">
+<td class="id">T-20261201-02<span class="topic">kernel-demo</span></td>
+<td><b class="s s-delivered">已交付</b></td>
+<td class="tier">L2</td>
+<td><div class="bar"><span style="width:100%"></span></div><em>100%</em><div class="dots"><i class="d "></i><i class="d "></i></div></td>
+<td>1m15s</td>
+<td>✓</td>
+<td class="note">2 件产物</td><td></td></tr><tr data-st="draft">
+<td class="id">T-20261201-01<span class="topic">kernel-demo</span></td>
+<td><b class="s s-draft">草稿</b></td>
+<td class="tier">-</td>
+<td><div class="bar"><span style="width:0%"></span></div><em>0%</em><div class="dots"><i class="d "></i><i class="d "></i></div></td>
+<td>0s</td>
+<td>—</td>
+<td class="note">来源 cli</td><td></td></tr></tbody></table>
+<footer>只读快照：由常驻巡检重新生成后即更新。环节口径：draft→planned→approved→running→verifying→delivered。</footer>
+<script>
+var s=10;setInterval(function(){s--;var e=document.getElementById("ts");if(e)e.textContent=s;if(s<=0){s=10;location.reload()}},1000);
+</script></html>

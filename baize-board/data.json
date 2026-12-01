@@ -1,0 +1,102 @@
+{
+ "generated": "2026-12-01T17:25:26+08:00",
+ "tasks": [
+  {
+   "id": "T-20261201-04",
+   "topic": "001-baize-build",
+   "tier": "L2",
+   "state": "approved",
+   "state_label": "已批",
+   "created": "2026-12-01T17:25:21+08:00",
+   "updated": "2026-12-01T17:25:26+08:00",
+   "elapsed": 5,
+   "steps": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "done": [],
+   "progress": 0,
+   "gate_ok": false,
+   "gate_failed": [],
+   "approved_by": "用户",
+   "fails": {},
+   "last_note": "令牌校验通过",
+   "link": ""
+  },
+  {
+   "id": "T-20261201-03",
+   "topic": "kill-test",
+   "tier": "L0",
+   "state": "delivered",
+   "state_label": "已交付",
+   "created": "2026-12-01T17:16:32+08:00",
+   "updated": "2026-12-01T17:17:16+08:00",
+   "elapsed": 44,
+   "steps": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "done": [
+    "2026-12-01T17:16:38+08:00 → 2026-12-01T17:16:38+08:00",
+    "2026-12-01T17:16:51+08:00 → 2026-12-01T17:17:16+08:00",
+    "2026-12-01T17:17:16+08:00 → 2026-12-01T17:17:16+08:00"
+   ],
+   "progress": 100,
+   "gate_ok": true,
+   "gate_failed": [],
+   "approved_by": "用户",
+   "fails": {},
+   "last_note": "3 件产物",
+   "link": ""
+  },
+  {
+   "id": "T-20261201-02",
+   "topic": "kernel-demo",
+   "tier": "L2",
+   "state": "delivered",
+   "state_label": "已交付",
+   "created": "2026-12-01T17:15:08+08:00",
+   "updated": "2026-12-01T17:16:23+08:00",
+   "elapsed": 75,
+   "steps": [
+    "s1",
+    "s2"
+   ],
+   "done": [
+    "2026-12-01T17:15:16+08:00 → 2026-12-01T17:15:16+08:00",
+    "2026-12-01T17:16:23+08:00 → 2026-12-01T17:16:23+08:00"
+   ],
+   "progress": 100,
+   "gate_ok": true,
+   "gate_failed": [],
+   "approved_by": "用户",
+   "fails": {},
+   "last_note": "2 件产物",
+   "link": ""
+  },
+  {
+   "id": "T-20261201-01",
+   "topic": "kernel-demo",
+   "tier": "-",
+   "state": "draft",
+   "state_label": "草稿",
+   "created": "2026-12-01T17:14:59+08:00",
+   "updated": "2026-12-01T17:14:59+08:00",
+   "elapsed": 0,
+   "steps": [
+    "s1",
+    "s2"
+   ],
+   "done": [],
+   "progress": 0,
+   "gate_ok": false,
+   "gate_failed": [],
+   "approved_by": "",
+   "fails": {},
+   "last_note": "来源 cli",
+   "link": ""
+  }
+ ]
+}
